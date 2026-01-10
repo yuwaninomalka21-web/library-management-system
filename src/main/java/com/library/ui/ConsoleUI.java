@@ -46,17 +46,17 @@ public class ConsoleUI {
                     case 3 -> transactionMenu();
                     case 4 -> displayStatistics();
                     case 5 -> {
-                        System.out.println("\n✓ Thank you for using Library Management System!");
+                        System.out.println("\n Thank you for using Library Management System!");
                         System.out.println("  Goodbye!");
                         running = false;
                     }
-                    default -> System.out.println("\n❌ Invalid choice. Please enter 1-5.");
+                    default -> System.out.println("\n Invalid choice. Please enter 1-5.");
                 }
 
             } catch (NumberFormatException e) {
-                System.out.println("\n❌ Please enter a valid number (1-5).");
+                System.out.println("\n Please enter a valid number (1-5).");
             } catch (Exception e) {
-                System.out.println("\n❌ An error occurred: " + e.getMessage());
+                System.out.println("\n An error occurred: " + e.getMessage());
                 e.printStackTrace();
             }
         }
@@ -101,10 +101,10 @@ public class ConsoleUI {
                 case 3 -> viewAllBooks();
                 case 4 -> viewAvailableBooks();
                 case 5 -> { /* Return to main menu */ }
-                default -> System.out.println("\n❌ Invalid choice.");
+                default -> System.out.println("\n Invalid choice.");
             }
         } catch (NumberFormatException e) {
-            System.out.println("\n❌ Please enter a valid number.");
+            System.out.println("\n Please enter a valid number.");
         }
     }
 
@@ -116,7 +116,7 @@ public class ConsoleUI {
             String isbn = scanner.nextLine().trim();
 
             if (isbn.isEmpty()) {
-                System.out.println("❌ ISBN cannot be empty.");
+                System.out.println(" ISBN cannot be empty.");
                 return;
             }
 
@@ -124,7 +124,7 @@ public class ConsoleUI {
             String title = scanner.nextLine().trim();
 
             if (title.isEmpty()) {
-                System.out.println("❌ Title cannot be empty.");
+                System.out.println(" Title cannot be empty.");
                 return;
             }
 
@@ -132,7 +132,7 @@ public class ConsoleUI {
             String author = scanner.nextLine().trim();
 
             if (author.isEmpty()) {
-                System.out.println("❌ Author cannot be empty.");
+                System.out.println(" Author cannot be empty.");
                 return;
             }
 
@@ -146,16 +146,16 @@ public class ConsoleUI {
             int year = Integer.parseInt(scanner.nextLine().trim());
 
             Book book = libraryService.addBook(isbn, title, author, genre, year);
-            System.out.println("\n✓ Book added successfully!");
+            System.out.println("\n Book added successfully!");
             System.out.println("  ID: " + book.getId());
             System.out.println("  Title: " + book.getTitle());
             System.out.println("  Author: " + book.getAuthor());
             System.out.println("  Genre: " + book.getGenre());
 
         } catch (NumberFormatException e) {
-            System.out.println("\n❌ Invalid year format.");
+            System.out.println("\n Invalid year format.");
         } catch (Exception e) {
-            System.out.println("\n❌ Error adding book: " + e.getMessage());
+            System.out.println("\n Error adding book: " + e.getMessage());
         }
     }
 
@@ -167,9 +167,9 @@ public class ConsoleUI {
         List<Book> results = libraryService.searchBooks(query);
 
         if (results.isEmpty()) {
-            System.out.println("\n❌ No books found matching: " + query);
+            System.out.println("\n No books found matching: " + query);
         } else {
-            System.out.println("\n✓ Found " + results.size() + " book(s):");
+            System.out.println("\n Found " + results.size() + " book(s):");
             displayBooks(results);
         }
     }
@@ -230,10 +230,10 @@ public class ConsoleUI {
                 case 4 -> searchMembers();
                 case 5 -> viewAllMembers();
                 case 6 -> { /* Return to main menu */ }
-                default -> System.out.println("\n❌ Invalid choice.");
+                default -> System.out.println("\n Invalid choice.");
             }
         } catch (NumberFormatException e) {
-            System.out.println("\n❌ Please enter a valid number.");
+            System.out.println("\n Please enter a valid number.");
         }
     }
 
@@ -251,16 +251,16 @@ public class ConsoleUI {
             String studentId = scanner.nextLine().trim();
 
             if (name.isEmpty() || email.isEmpty() || studentId.isEmpty()) {
-                System.out.println("❌ All fields are required.");
+                System.out.println(" All fields are required.");
                 return;
             }
 
             Member member = libraryService.registerStudent(name, email, studentId);
-            System.out.println("\n✓ Student registered successfully!");
+            System.out.println("\n Student registered successfully!");
             printMemberDetails(member);
 
         } catch (Exception e) {
-            System.out.println("\n❌ Error registering student: " + e.getMessage());
+            System.out.println("\n Error registering student: " + e.getMessage());
         }
     }
 
@@ -278,16 +278,16 @@ public class ConsoleUI {
             String department = scanner.nextLine().trim();
 
             if (name.isEmpty() || email.isEmpty() || department.isEmpty()) {
-                System.out.println("❌ All fields are required.");
+                System.out.println(" All fields are required.");
                 return;
             }
 
             Member member = libraryService.registerFaculty(name, email, department);
-            System.out.println("\n✓ Faculty member registered successfully!");
+            System.out.println("\n Faculty member registered successfully!");
             printMemberDetails(member);
 
         } catch (Exception e) {
-            System.out.println("\n❌ Error registering faculty: " + e.getMessage());
+            System.out.println("\n Error registering faculty: " + e.getMessage());
         }
     }
 
@@ -305,16 +305,16 @@ public class ConsoleUI {
             String address = scanner.nextLine().trim();
 
             if (name.isEmpty() || email.isEmpty() || address.isEmpty()) {
-                System.out.println("❌ All fields are required.");
+                System.out.println(" All fields are required.");
                 return;
             }
 
             Member member = libraryService.registerPublic(name, email, address);
-            System.out.println("\n✓ Public member registered successfully!");
+            System.out.println("\n Public member registered successfully!");
             printMemberDetails(member);
 
         } catch (Exception e) {
-            System.out.println("\n❌ Error registering public member: " + e.getMessage());
+            System.out.println("\n Error registering public member: " + e.getMessage());
         }
     }
 
@@ -326,9 +326,9 @@ public class ConsoleUI {
         List<Member> results = libraryService.searchMembers(query);
 
         if (results.isEmpty()) {
-            System.out.println("\n❌ No members found matching: " + query);
+            System.out.println("\n No members found matching: " + query);
         } else {
-            System.out.println("\n✓ Found " + results.size() + " member(s):");
+            System.out.println("\n Found " + results.size() + " member(s):");
             displayMembers(results);
         }
     }
@@ -390,10 +390,10 @@ public class ConsoleUI {
                 case 3 -> viewActiveTransactions();
                 case 4 -> viewOverdueTransactions();
                 case 5 -> { /* Return to main menu */ }
-                default -> System.out.println("\n❌ Invalid choice.");
+                default -> System.out.println("\n Invalid choice.");
             }
         } catch (NumberFormatException e) {
-            System.out.println("\n❌ Please enter a valid number.");
+            System.out.println("\n Please enter a valid number.");
         }
     }
 
@@ -408,7 +408,7 @@ public class ConsoleUI {
             String bookId = scanner.nextLine().trim();
 
             if (memberId.isEmpty() || bookId.isEmpty()) {
-                System.out.println("❌ Both Member ID and Book ID are required.");
+                System.out.println(" Both Member ID and Book ID are required.");
                 return;
             }
 
@@ -418,7 +418,7 @@ public class ConsoleUI {
 
             Transaction transaction = libraryService.borrowBook(memberId, bookId);
 
-            System.out.println("\n✓ Book borrowed successfully!");
+            System.out.println("\n Book borrowed successfully!");
             System.out.println("  Transaction ID: " + transaction.getTransactionId());
             System.out.println("  Member: " + member.getName() + " (" + member.getMemberType() + ")");
             System.out.println("  Book: " + book.getTitle() + " by " + book.getAuthor());
@@ -427,13 +427,13 @@ public class ConsoleUI {
             System.out.println("  Late Fee Rate: $0.50/day");
 
         } catch (MemberNotFoundException e) {
-            System.out.println("\n❌ Member not found: " + e.getMemberId());
+            System.out.println("\n Member not found: " + e.getMemberId());
         } catch (BookNotFoundException e) {
-            System.out.println("\n❌ Book not found: " + e.getBookId());
+            System.out.println("\n Book not found: " + e.getBookId());
         } catch (IllegalStateException e) {
-            System.out.println("\n❌ Cannot borrow: " + e.getMessage());
+            System.out.println("\n Cannot borrow: " + e.getMessage());
         } catch (Exception e) {
-            System.out.println("\n❌ Error: " + e.getMessage());
+            System.out.println("\n Error: " + e.getMessage());
         }
     }
 
@@ -445,7 +445,7 @@ public class ConsoleUI {
             String transactionId = scanner.nextLine().trim();
 
             if (transactionId.isEmpty()) {
-                System.out.println("❌ Transaction ID is required.");
+                System.out.println(" Transaction ID is required.");
                 return;
             }
 
@@ -456,7 +456,7 @@ public class ConsoleUI {
 
             double lateFee = libraryService.returnBook(transactionId);
 
-            System.out.println("\n✓ Book returned successfully!");
+            System.out.println("\n Book returned successfully!");
             System.out.println("  Member: " + member.getName());
             System.out.println("  Book: " + book.getTitle());
             System.out.println("  Borrow Date: " + transaction.getBorrowDate());
@@ -470,15 +470,15 @@ public class ConsoleUI {
             }
 
         } catch (TransactionNotFoundException e) {
-            System.out.println("\n❌ Transaction not found: " + e.getTransactionId());
+            System.out.println("\n Transaction not found: " + e.getTransactionId());
         } catch (BookNotFoundException e) {
-            System.out.println("\n❌ Book not found: " + e.getBookId());
+            System.out.println("\n Book not found: " + e.getBookId());
         } catch (MemberNotFoundException e) {
-            System.out.println("\n❌ Member not found: " + e.getMemberId());
+            System.out.println("\n Member not found: " + e.getMemberId());
         } catch (IllegalStateException e) {
-            System.out.println("\n❌ Cannot return: " + e.getMessage());
+            System.out.println("\n Cannot return: " + e.getMessage());
         } catch (Exception e) {
-            System.out.println("\n❌ Error: " + e.getMessage());
+            System.out.println("\n Error: " + e.getMessage());
         }
     }
 
@@ -527,7 +527,7 @@ public class ConsoleUI {
         System.out.println("═══════════════════════════════════════");
         System.out.println();
 
-        System.out.println("📚 Book Statistics:");
+        System.out.println(" Book Statistics:");
         System.out.println("  Total Books: " + stats.totalBooks);
 
         if (stats.totalBooks > 0) {
@@ -538,11 +538,11 @@ public class ConsoleUI {
         }
         System.out.println();
 
-        System.out.println("👥 Member Statistics:");
+        System.out.println(" Member Statistics:");
         System.out.println("  Total Members: " + stats.totalMembers);
         System.out.println();
 
-        System.out.println("📋 Transaction Statistics:");
+        System.out.println(" Transaction Statistics:");
         System.out.println("  Active Transactions: " + stats.activeTransactions);
         System.out.println("  Overdue Books: " + stats.overdueTransactions);
         System.out.printf("  Total Late Fees: $%.2f%n", stats.totalLateFees);
