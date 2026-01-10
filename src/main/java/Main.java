@@ -58,6 +58,6 @@ public class Main {
         service.registerFaculty("Dr. Carol White", "carol.white@university.edu", "Computer Science");
         service.registerPublic("David Brown", "david.brown@email.com", "123 Main St");
 
-        System.out.println("✓ Sample data loaded\n");
+        System.out.println(" Sample data loaded\n");
     }
 }
